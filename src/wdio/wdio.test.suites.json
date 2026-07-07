@@ -1,0 +1,10 @@
+{
+  "cucumber": {
+    "ui": [
+      "./src/features/ui/authentication_and_login.feature",
+      "./src/features/ui/shopping_cart_operations.feature",
+      "./src/features/ui/checkout_and_order_completion.feature"
+    ],
+    "api": []
+  }
+}

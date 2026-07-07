@@ -23,3 +23,9 @@ Then(/^I expect that element "([^"]+)" does not exist$/, async (locatorPath: str
     const elem = await $(locator);
     await expect(elem).not.toBeExisting();
 });
+
+Then(/^I expect that element "([^"]+)" contains the text "([^"]+)"$/, async (locatorPath: string, expectedText: string) => {
+    const locator = resolveLocator(locatorPath);
+    const elem = await $(locator);
+    await expect(elem).toHaveText(expect.stringContaining(expectedText));
+});

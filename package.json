@@ -16,8 +16,10 @@
     "clean": "read -p \"Are you sure you want to clean the project? [y/n] \" REPLY; if [[ $REPLY =~ ^[Yy]$ ]]; then rm -R .git .github demo-app test .codeclimate.yml .travis.yml jest.json wdio.BUILD.conf.js src/features/**; fi",
     "test": "run-s test:*",
     "test:lint": "eslint 'src/**/*.ts'",
-    "test:unit": "jest --config=jest.config.cjs --detectOpenHandles",
     "test:features": "wdio run wdio.BUILD.conf.ts",
+    "test:ui": "wdio run wdio.conf.ts --suite ui",
+    "test:tags:ui": "wdio run wdio.conf.ts --cucumberOpts.tagExpression=\"@ui\"",
+    "test:tags:smoke": "wdio run wdio.conf.ts --cucumberOpts.tagExpression=\"@smoke\"",
     "wdio": "wdio run wdio.BUILD.conf.ts"
   },
   "devDependencies": {

@@ -1,9 +1,11 @@
 import path from 'node:path';
 import url from 'node:url';
+import fs from 'node:fs';
 
 import { hooks } from './src/support/hooks.js';
 
 const dirname = url.fileURLToPath(new URL('.', import.meta.url));
+const testSuites = JSON.parse(fs.readFileSync(path.join(dirname, 'src/wdio/wdio.test.suites.json'), 'utf-8'));
 
 export const config: WebdriverIO.Config = {
     //
@@ -26,6 +28,8 @@ export const config: WebdriverIO.Config = {
     specs: [
         './src/features/**/*.feature',
     ],
+    // Read suites from the external JSON file
+    suites: testSuites.cucumber,
     // Patterns to exclude.
     exclude: [
         // 'path/to/excluded/files'

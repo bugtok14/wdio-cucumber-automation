@@ -14,6 +14,11 @@ export const main = {
                         self: '//a[@class="shopping_cart_link"]',
                     },
                 },
+                text: {
+                    cart_badge: {
+                        self: '//span[@class="shopping_cart_badge"]',
+                    },
+                },
             },
             cart_page: {
                 self: '//div[@class="cart_list"]',
@@ -27,6 +32,9 @@ export const main = {
                 text: {
                     thank_you_message: {
                         self: '//h2[@class="complete-header"]',
+                    },
+                    error_message: {
+                        self: '//h3[@data-test="error"]',
                     },
                 },
                 buttons: {

@@ -14,6 +14,11 @@ export const login = {
                     self: '//input[@id="login-button"]',
                 },
             },
+            text: {
+                error_message: {
+                    self: '//h3[@data-test="error"]',
+                },
+            },
         },
     },
 };
