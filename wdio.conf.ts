@@ -73,6 +73,7 @@ export const config: WebdriverIO.Config = {
         acceptInsecureCerts: true,
         'goog:chromeOptions': {
             args: [
+                '--headless',
                 '--guest',
                 '--disable-save-password-bubble',
                 '--disable-popup-blocking',

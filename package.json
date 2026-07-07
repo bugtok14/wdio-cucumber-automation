@@ -18,6 +18,7 @@
     "test:lint": "eslint 'src/**/*.ts'",
     "test:features": "wdio run wdio.BUILD.conf.ts",
     "test:ui": "wdio run wdio.conf.ts --suite ui",
+    "test:api": "wdio run wdio.conf.ts --suite api",
     "test:tags:ui": "wdio run wdio.conf.ts --cucumberOpts.tagExpression=\"@ui\"",
     "test:tags:smoke": "wdio run wdio.conf.ts --cucumberOpts.tagExpression=\"@smoke\"",
     "wdio": "wdio run wdio.BUILD.conf.ts"
@@ -46,5 +47,8 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.6.2",
     "webdriverio": "9.1.2"
+  },
+  "dependencies": {
+    "axios": "^1.18.1"
   }
 }

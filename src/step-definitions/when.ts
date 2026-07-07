@@ -1,6 +1,14 @@
 import { When } from '@cucumber/cucumber';
-
+import fs from 'node:fs';
+import path from 'node:path';
+import url from 'node:url';
+import RestfulBookerService from '../utilities/services/restfulBooker.js';
+import { sharedState } from '../support/sharedState.js';
 import { resolveLocator } from '../support/utils/locatorResolver';
+
+const dirname = url.fileURLToPath(new URL('.', import.meta.url));
+const payloadPath = path.resolve(dirname, '../utilities/services/templates/restful_booker_payload.json');
+const { updatePayload } = JSON.parse(fs.readFileSync(payloadPath, 'utf-8'));
 
 When(
     /^I login with username "([^"]+)" and password "([^"]+)"$/,
@@ -69,3 +77,24 @@ When(
         );
     }
 );
+
+When(/^I send a "POST" request to create a booking$/, async () => {
+    sharedState.apiResponse = await RestfulBookerService.createBooking(sharedState.requestPayload);
+    sharedState.bookingId = sharedState.apiResponse.data.bookingid;
+});
+
+When(/^I send a "(GET|DELETE)" request for that booking ID$/, async (method: string) => {
+    if (method === 'GET') {
+        sharedState.apiResponse = await RestfulBookerService.getBooking(sharedState.bookingId);
+    } else if (method === 'DELETE') {
+        sharedState.apiResponse = await RestfulBookerService.deleteBooking(sharedState.bookingId, sharedState.authToken);
+    }
+});
+
+When(/^I send a "PUT" request to update the booking dates$/, async () => {
+    sharedState.apiResponse = await RestfulBookerService.updateBooking(sharedState.bookingId, sharedState.authToken, updatePayload);
+});
+
+When(/^I send a "DELETE" request for that booking ID without a token$/, async () => {
+    sharedState.apiResponse = await RestfulBookerService.deleteBooking(sharedState.bookingId);
+});

@@ -5,6 +5,12 @@
       "./src/features/ui/shopping_cart_operations.feature",
       "./src/features/ui/checkout_and_order_completion.feature"
     ],
-    "api": []
+    "api": [
+      "./src/features/api/create_booking.feature",
+      "./src/features/api/read_booking.feature",
+      "./src/features/api/update_booking.feature",
+      "./src/features/api/delete_booking.feature",
+      "./src/features/api/negative_delete_unauthorized.feature"
+    ]
   }
 }

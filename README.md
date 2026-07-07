@@ -5,28 +5,34 @@
 ### 1. How to install and run the suite
 1. **Prerequisites**: Node.js v18+ and `npm`.
 2. **Install**: Run `npm install` in the project root.
-3. **Run UI Tests**: Run `npm run test:ui` (executes all UI scenarios mapped in the `wdio.test.suites.json` file).
-4. **Run specific tags**: Run `npm run test:tags:smoke` to run only happy-path tests, or `npm run test:tags:ui` for all UI tests.
+3. **Run UI Tests**: Run `npm run test:ui` (executes all UI scenarios).
+4. **Run API Tests**: Run `npm run test:api` (executes all API scenarios).
+5. **Run by Tag**: Run `npm run test:tags:smoke` to run only happy-path/smoke tests.
+6. **Run a Single Feature File**: Run `node e2e.js --spec ./<path_to_feature_file>` (using custom helper script) to execute a specific test file.
 
 ### 2. Which tools were chosen and why
 - **WebdriverIO (v9)**: Chosen for its seamless integration with the JavaScript ecosystem, modern headless Chrome support, and out-of-the-box Cucumber plugin.
 - **Cucumber (BDD)**: Allows writing tests in plain English Gherkin syntax. This makes tests highly readable for stakeholders and separates test logic from test execution.
-- **JSON-based Locator Map**: Instead of traditional Page Object Models, this suite uses centralized JSON dictionary mapping (`src/maps/`) combined with a dynamic locator resolver. This allows complete reusability of step definitions without constantly writing new JavaScript for new elements.
+- **Axios**: Chosen as a lightweight, promise-based HTTP client for the API testing layer.
+- **JSON-based Locator & Payload Maps**: Instead of traditional Page Object Models, this suite uses centralized JSON dictionary mapping (`src/maps/`) and API payload templates (`src/utilities/services/templates/`). This allows complete reusability of step definitions without constantly writing new JavaScript.
 
 ### 3. What was tested at the UI layer vs. the API layer (and why)
 - **UI Layer**: Tested the critical end-to-end user journeys (Happy Path: Login -> Cart -> Checkout) and important UI-specific validation failures (Unhappy Path: Locked out authentication, and missing form validation at checkout).
-- **Reasoning**: UI tests are inherently slow and more brittle than API tests. Therefore, the UI layer is reserved only for critical flows that a human user would actually see and experience. All heavy CRUD operations (Create, Read, Update, Delete) are pushed to the API layer for speed and stability.
+- **API Layer**: Tested the full backend CRUD lifecycle of the `Restful-Booker` application (Authentication, Create Booking, Get Booking, Update Booking, and Delete Booking).
+- **Reasoning**: UI tests are inherently slow and more brittle than API tests. Therefore, the UI layer is reserved only for critical flows that a human user would actually see and experience. All heavy logic, state setup, and data validation are pushed to the API layer for maximum speed and stability.
 
 ### 4. What would be added or changed with more time
 - **Cross-browser execution**: Extend the configuration to run in parallel against Firefox and Safari.
 - **Visual Regression Testing**: Add a tool like Percy or WebdriverIO Visual Service to catch CSS/Layout regressions.
 - **CI/CD Integration**: Add a GitHub Actions workflow to run the suite automatically on every Pull Request.
-- **Data seeding**: Integrate an API to setup and tear down user states before/after tests dynamically instead of relying on hardcoded SwagLabs accounts.
+- **Dynamic Data Generation**: Integrate libraries like `faker.js` to randomly generate unique payloads per API test instead of relying on static JSON files.
 
 ### 5. Where AI tooling was used, accepted, and corrected
-- **Used**: Used Claude/Gemini to quickly refactor generic WDIO templates into a modular, mapped-locator framework.
-- **Accepted**: Accepted the suggested BDD framework structure, the step-definition abstraction pattern, and the idea of splitting tests into distinct feature files (`authentication_and_login.feature`, etc.).
-- **Corrected**: Had to explicitly intervene and debug Chrome's native UI pop-ups (the "Save Password" bubble) which was intercepting WebdriverIO clicks. AI initially suggested testing different locators, but human debugging revealed the need for `--guest` and `--disable-save-password-bubble` Chrome arguments in the `wdio.conf.ts` file to prevent the browser overlay from eating clicks.
+- **Used**: Used Claude/Gemini to quickly refactor generic WDIO templates into a modular, mapped-locator framework, and to structure the API testing service layer.
+- **Accepted**: Accepted the BDD framework structure, the shared state pattern (`sharedState.ts`), and the separation of step definitions (`given.ts`, `when.ts`, `then.ts`).
+- **Corrected**: 
+  - **Browser Pop-ups**: Had to explicitly intervene and debug Chrome's native UI pop-ups (the "Save Password" bubble) which was intercepting WebdriverIO clicks. AI initially suggested testing different locators, but human debugging revealed the need for `--headless`, `--guest`, and `--disable-save-password-bubble` Chrome arguments in the `wdio.conf.ts` file to prevent the browser overlay from eating clicks.
+  - **API Architecture**: AI initially placed raw API request logic into a generic `api.ts` step definition file. This was corrected by abstracting the API calls into a dedicated service layer (`RestfulBookerService`) and strictly categorizing the Cucumber steps into standard `given.ts`, `when.ts`, and `then.ts` files to maintain clean BDD separation of concerns.
 
 ---
 
@@ -42,14 +48,9 @@
 - Chrome, Firefox, or Safari installed locally
 - WebdriverIO v9 manages browser drivers automatically for local execution
 
-### Development Tools
-- Code editor (VS Code recommended)
-- ESLint + TypeScript support
-- Git for version control
-
 ---
 
-## Quick Start
+## Quick Start & Execution Guide
 
 ### Initial Setup (5 minutes)
 
@@ -66,8 +67,37 @@ nvm use v18.20.2
 npm install
 ```
 
-### Run UI Tests (2 minutes)
+### How to Run Tests
 
+#### 1. Run Test Suites
+You can run pre-configured suites defined in `wdio.test.suites.json`.
 ```bash
+# Run all UI tests
 npm run test:ui
+
+# Run all API tests
+npm run test:api
+```
+
+#### 2. Run a Single Feature File (Using e2e.js Helper)
+You can use the custom `e2e.js` helper script to easily target and execute a single specific feature file.
+```bash
+node e2e.js --spec ./src/features/api/02_create_booking.feature
+```
+
+#### 3. Run by Cucumber Tags
+If you have tagged specific scenarios (e.g. `@smoke`, `@ui`), you can run them directly by passing the tag expression:
+```bash
+# Using the pre-configured npm script
+npm run test:tags:smoke
+
+# Or manually running through WDIO CLI
+npx wdio run wdio.conf.ts --cucumberOpts.tagExpression="@smoke"
+```
+
+#### 4. Run by WDIO Suite Tags
+If you have defined specific suites inside `wdio.conf.ts` or `wdio.test.suites.json`, you can invoke them via:
+```bash
+npx wdio run wdio.conf.ts --suite ui
+npx wdio run wdio.conf.ts --suite api
 ```
