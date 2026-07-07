@@ -70,6 +70,13 @@ To prevent a bloated, slow, and brittle test suite, I explicitly followed the pr
 
 ## Quick Start & Execution Guide
 
+### Project Structure (Where to look first)
+If you are unfamiliar with Cucumber (BDD), you do not need to read the JavaScript/TypeScript code to understand the test coverage. 
+
+- **The actual tests (Start Here):** Look inside the `src/features/` folder. These `.feature` files are written in plain English and contain all the exact test scenarios and assertions.
+- **The underlying logic:** The code that powers those English sentences is located in `src/step-definitions/`.
+- **The page locators & API payloads:** Located in `src/maps/` and `src/utilities/services/templates/`.
+
 ### Initial Setup (5 minutes)
 
 ```bash
