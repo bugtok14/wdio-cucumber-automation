@@ -34,6 +34,14 @@
   - **Browser Pop-ups**: Had to explicitly intervene and debug Chrome's native UI pop-ups (the "Save Password" bubble) which was intercepting WebdriverIO clicks. AI initially suggested testing different locators, but human debugging revealed the need for `--headless`, `--guest`, and `--disable-save-password-bubble` Chrome arguments in the `wdio.conf.ts` file to prevent the browser overlay from eating clicks.
   - **API Architecture**: AI initially placed raw API request logic into a generic `api.ts` step definition file. This was corrected by abstracting the API calls into a dedicated service layer (`RestfulBookerService`) and strictly categorizing the Cucumber steps into standard `given.ts`, `when.ts`, and `then.ts` files to maintain clean BDD separation of concerns.
 
+### 6. Security Considerations (Assessment Note)
+**Note on Credentials:** For the purpose of this assessment and to provide a seamless "clone-and-run" experience for the reviewer, the `admin`/`password123` credentials for Restful-Booker have been committed in the `.env.json` file. 
+
+**In a real-world enterprise production environment, this is strictly avoided. Instead, I would:**
+1. Keep all sensitive data out of the repository using `.gitignore`.
+2. Pass credentials dynamically at runtime via a CI/CD Secrets Manager (e.g., GitHub Actions Secrets).
+3. Alternatively, encrypt the `.env.json` file using an algorithm like `AES-256` via `crypto-js`, committing only the ciphertexts to the repo, and injecting a single master decryption key via the CI/CD pipeline at runtime.
+
 ---
 
 ## Prerequisites
