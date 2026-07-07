@@ -17,9 +17,19 @@
 - **JSON-based Locator & Payload Maps**: Instead of traditional Page Object Models, this suite uses centralized JSON dictionary mapping (`src/maps/`) and API payload templates (`src/utilities/services/templates/`). This allows complete reusability of step definitions without constantly writing new JavaScript.
 
 ### 3. What was tested at the UI layer vs. the API layer (and why)
-- **UI Layer**: Tested the critical end-to-end user journeys (Happy Path: Login -> Cart -> Checkout) and important UI-specific validation failures (Unhappy Path: Locked out authentication, and missing form validation at checkout).
-- **API Layer**: Tested the full backend CRUD lifecycle of the `Restful-Booker` application (Authentication, Create Booking, Get Booking, Update Booking, and Delete Booking).
-- **Reasoning**: UI tests are inherently slow and more brittle than API tests. Therefore, the UI layer is reserved only for critical flows that a human user would actually see and experience. All heavy logic, state setup, and data validation are pushed to the API layer for maximum speed and stability.
+
+**The Strategy: The Testing Pyramid**
+To prevent a bloated, slow, and brittle test suite, I explicitly followed the principles of the Testing Pyramid. Everything that could be tested at a lower level (API) was pushed down, leaving the UI layer reserved exclusively for testing actual browser mechanics and user-facing workflows.
+
+- **UI Layer (Swag Labs)**
+  - **What is tested:** End-to-end visual journeys.
+    - *Happy Path:* Complete user checkout flow (Login -> Inventory -> Cart -> Checkout).
+    - *Unhappy Path:* Frontend error states (Locked out user login, missing mandatory form fields at checkout).
+  - **Why:** The UI layer is inherently slow and susceptible to flakiness (DOM changes, browser pop-ups, rendering delays). We only test the critical paths a human would take, ensuring the application renders properly and the frontend client-side validation logic triggers correctly.
+
+- **API Layer (Restful-Booker)**
+  - **What is tested:** The complete CRUD lifecycle (Authentication, Create, Read, Update, Delete) including negative edge cases (e.g., attempting to delete a booking without providing a valid auth token).
+  - **Why:** API tests are fast, deterministic, and not prone to UI locator changes. By pushing data validation, backend business logic, and security checks (auth tokens) to the API layer, we achieve massive gains in execution speed and reliability without relying on brittle browser automation.
 
 ### 4. What would be added or changed with more time
 - **Cross-browser execution**: Extend the configuration to run in parallel against Firefox and Safari.
