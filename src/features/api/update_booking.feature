@@ -9,4 +9,4 @@ Feature: Update Booking
     And I have a valid auth token
     When I send a "PUT" request to update the booking dates
     Then the response status should be "200"
-    And the updated dates should be reflected in the response
+      And the updated dates should be reflected in the response

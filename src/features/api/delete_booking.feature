@@ -6,6 +6,6 @@ Feature: Delete Booking
 
   Scenario: Successfully delete an existing booking
     Given I have an existing booking
-    And I have a valid auth token
+      And I have a valid auth token
     When I send a "DELETE" request for that booking ID
     Then the response status should be "201"

@@ -8,4 +8,4 @@ Feature: Create Booking
     Given I prepare a new booking payload
     When I send a "POST" request to create a booking
     Then the response status should be "200"
-    And the response should contain a valid booking ID
+      And the response should contain a valid booking ID
