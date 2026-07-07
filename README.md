@@ -64,8 +64,8 @@
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/bugtok14/wdio-cucumber-framework-NodeJS.git
-cd wdio-cucumber-framework-NodeJS
+git clone https://github.com/bugtok14/wdio-cucumber-automation.git
+cd wdio-cucumber-automation
 
 # 2. Install Node.js v18.20.2 (if not installed)
 nvm install v18.20.2
